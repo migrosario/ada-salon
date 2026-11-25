@@ -1,0 +1,7 @@
+{
+  "name": "ada-salon",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,92 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+ion-action-sheet.adasalon-activity-sheet,
+ion-alert.adasalon-activity-alert {
+  --background: #1d2730;
+  --activity-text: #f0f5fa;
+  --activity-muted: #b9c7d3;
+  --activity-accent: #45d6c0;
+  --activity-divider: #34434f;
+  --ion-text-color: var(--activity-text);
+  --ion-color-primary: var(--activity-accent);
+}
+
+ion-action-sheet.adasalon-activity-sheet {
+  --button-background: transparent;
+  --button-color: var(--activity-text);
+  --button-color-activated: var(--activity-text);
+  --button-color-focused: var(--activity-text);
+  --button-color-hover: var(--activity-text);
+  --button-background-activated: var(--activity-accent);
+  --button-background-focused: var(--activity-accent);
+  --button-background-hover: var(--activity-accent);
+
+  .action-sheet-group {
+    border: 1px solid var(--activity-divider);
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .action-sheet-title {
+    color: var(--activity-text);
+    font-weight: 700;
+  }
+
+  .action-sheet-icon {
+    color: var(--activity-accent);
+  }
+
+  .action-sheet-button:not(.action-sheet-cancel) {
+    border-top: 1px solid var(--activity-divider);
+  }
+}
+
+ion-alert.adasalon-activity-alert {
+  .alert-wrapper {
+    border: 1px solid var(--activity-divider);
+    border-radius: 0.75rem;
+  }
+
+  .alert-message {
+    color: var(--activity-muted);
+  }
+
+  .alert-button-group {
+    border-top: 1px solid var(--activity-divider);
+  }
+}

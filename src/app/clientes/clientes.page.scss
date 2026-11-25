@@ -1,0 +1,78 @@
+:host {
+  --surface: #1d252e;
+  --border: #34424e;
+  --ink: #f0f5fa;
+  --muted: #afbfcd;
+  --accent: #4de1c5;
+  --blue: #87b8ff;
+}
+
+ion-toolbar {
+  --background: var(--surface);
+  --color: var(--ink);
+}
+
+ion-back-button {
+  --color: var(--ink);
+}
+
+ion-content {
+  --background: #14191f;
+}
+
+.client-directory {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+ion-list {
+  background: transparent;
+  padding: 0;
+}
+
+ion-item-sliding {
+  margin-bottom: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
+ion-item {
+  --background: var(--surface);
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-card {
+  --background: var(--surface);
+  --color: var(--muted);
+  width: 100%;
+  margin: 0;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+ion-card-header {
+  padding-bottom: 0.5rem;
+}
+
+ion-card-title {
+  --color: var(--ink);
+  font-size: clamp(1.125rem, 4vw, 1.375rem);
+  font-weight: 700;
+}
+
+.phone {
+  margin: 0.375rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+ion-card-content strong {
+  color: var(--blue);
+}
+
+.empty-state {
+  color: var(--muted);
+}

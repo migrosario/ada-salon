@@ -1,0 +1,35 @@
+<ion-app>
+  <ion-menu menuId="menu-adasalon" contentId="contenido-principal" type="overlay">
+    <ion-header class="salon-menu-header">
+      <ion-icon [icon]="iconoSalon" aria-hidden="true"></ion-icon>
+      <div>
+        <p class="salon-menu-title">AdaSalon</p>
+        <p class="salon-menu-subtitle">Administración del salón</p>
+      </div>
+    </ion-header>
+
+    <ion-content class="salon-menu-content">
+      <nav aria-label="Navegación principal">
+        <ion-list lines="none">
+          @for (opcion of opciones; track opcion.ruta) {
+            <ion-menu-toggle menu="menu-adasalon">
+              <ion-item
+                [routerLink]="opcion.ruta"
+                routerDirection="root"
+                routerLinkActive="active-route"
+                [routerLinkActiveOptions]="{ exact: true }"
+                ariaCurrentWhenActive="page"
+                [detail]="false"
+              >
+                <ion-icon slot="start" [icon]="opcion.icono" aria-hidden="true"></ion-icon>
+                <ion-label>{{ opcion.titulo }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+        </ion-list>
+      </nav>
+    </ion-content>
+  </ion-menu>
+
+  <ion-router-outlet id="contenido-principal"></ion-router-outlet>
+</ion-app>

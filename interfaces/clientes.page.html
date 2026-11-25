@@ -1,0 +1,45 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Clientes</ion-title>
+    <ion-buttons slot="end">
+      <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [forceOverscroll]="true">
+  <ion-refresher #refresher slot="fixed" (ionRefresh)="actualizar(refresher)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <main class="client-directory">
+    <ion-list aria-label="Lista de clientes">
+      @for (cliente of clientes(); track cliente.id) {
+        <ion-item-sliding>
+          <ion-item lines="none">
+            <ion-card>
+              <ion-card-header>
+                <ion-card-title role="heading" aria-level="2">{{ cliente.nombre }}</ion-card-title>
+                <p class="phone">Teléfono {{ cliente.telefono }}</p>
+              </ion-card-header>
+              <ion-card-content>
+                Último servicio <strong>{{ cliente.ultimoServicio }}</strong>
+              </ion-card-content>
+            </ion-card>
+          </ion-item>
+
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="eliminar(cliente.id)">
+              Eliminar
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      } @empty {
+        <p class="empty-state" role="status">No hay clientes. Desliza hacia abajo para actualizar.</p>
+      }
+    </ion-list>
+  </main>
+</ion-content>
