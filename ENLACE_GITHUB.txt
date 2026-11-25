@@ -1,2 +1,3 @@
-Repositorio GitHub de AdaSalon:
-PENDIENTE DE PUBLICACIÓN
+Repositorio GitHub de AdaSalon - Actividad AP3
+
+https://github.com/migrosario/ada-salon/tree/actividad-ap3
