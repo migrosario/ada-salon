@@ -1,0 +1,87 @@
+﻿<ion-header>
+  <ion-toolbar>
+    <ion-title>AdaSalon</ion-title>
+    <ion-buttons slot="end">
+      <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-content">
+  <main class="home-layout">
+    <ion-card class="welcome-card">
+      <ion-card-header>
+        <ion-card-title role="heading" aria-level="1">Bienvenido a AdaSalon</ion-card-title>
+        <ion-card-subtitle>Gestión inteligente de tu salón de belleza</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+
+    <section aria-labelledby="metrics-title">
+      <div class="section-heading">
+        <h2 id="metrics-title">Indicadores</h2>
+      </div>
+      <div class="metrics">
+        @for (indicador of indicadores; track indicador.titulo) {
+          <ion-card class="metric">
+            <ion-card-header>
+              <ion-icon [icon]="indicador.icono" aria-hidden="true"></ion-icon>
+              <h3>{{ indicador.titulo }}</h3>
+              <p>{{ indicador.valor }}</p>
+            </ion-card-header>
+          </ion-card>
+        }
+      </div>
+      <nav class="dashboard-links" aria-label="Accesos del dashboard">
+        <a routerLink="/clientes">Ver clientes</a>
+        <a routerLink="/servicios">Ver servicios</a>
+      </nav>
+    </section>
+
+    <section aria-labelledby="activities-title">
+      <h2 id="activities-title">Actividad reciente</h2>
+      <ion-list class="activity-list" lines="full">
+        @for (actividad of actividades; track actividad.titulo; let ultima = $last) {
+          <ion-item
+            [lines]="ultima ? 'none' : 'full'"
+            (pointerdown)="iniciarPulsacion($event, actividad)"
+            (pointermove)="verificarMovimiento($event)"
+            (pointerup)="cancelarPulsacion($event)"
+            (pointerleave)="cancelarPulsacion($event)"
+            (pointercancel)="cancelarPulsacion($event)"
+            (lostpointercapture)="cancelarPulsacion($event)"
+            (contextmenu)="$event.preventDefault()"
+          >
+            <ion-label>
+              <h3>
+                {{ actividad.titulo }}
+                @if (favoritas()[actividad.titulo]) {
+                  <span class="activity-favorite" role="img" aria-label="Favorita">
+                    <ion-icon [icon]="iconoFavorita" aria-hidden="true"></ion-icon>
+                  </span>
+                }
+              </h3>
+              <p>{{ actividad.descripcion }}</p>
+            </ion-label>
+            <button
+              class="activity-options"
+              slot="end"
+              type="button"
+              aria-haspopup="dialog"
+              [attr.aria-label]="'Opciones de ' + actividad.titulo"
+              (click)="abrirOpciones(actividad)"
+            >
+              <ion-icon [icon]="iconoOpciones" aria-hidden="true"></ion-icon>
+            </button>
+          </ion-item>
+        }
+      </ion-list>
+    </section>
+
+  </main>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button disabled aria-label="Registrar cliente (próximamente)">
+      <ion-icon [icon]="iconoNuevoCliente" aria-hidden="true"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

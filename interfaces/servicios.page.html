@@ -1,0 +1,81 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Servicios</ion-title>
+    <ion-buttons slot="end">
+      <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="catalog">
+    <p class="zoom-help">Junta o separa dos dedos sobre una foto para ajustar el zoom.</p>
+
+    <ion-list aria-label="Catálogo de servicios">
+      @for (foto of servicios; track foto.archivo) {
+        @let escala = foto.escala();
+        <ion-card>
+          <div
+            class="photo-frame"
+            (touchstart)="iniciarZoom($event, foto)"
+            (touchmove)="aplicarZoom($event, foto)"
+            (touchend)="terminarZoom(foto)"
+            (touchcancel)="terminarZoom(foto)"
+          >
+            <img
+              [src]="'assets/servicios/' + foto.archivo"
+              [alt]="foto.alt"
+              [style.transform]="'scale(' + escala + ')'"
+              draggable="false"
+            />
+          </div>
+          <ion-card-header>
+            <ion-card-title role="heading" aria-level="2">{{ foto.titulo }}</ion-card-title>
+            <span class="price">{{ foto.precio }}</span>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ foto.descripcion }}</p>
+            <div class="zoom-controls">
+              <span class="zoom-level" [attr.aria-label]="'Nivel de zoom: ' + escala.toFixed(1)">
+                {{ escala.toFixed(1) }}×
+              </span>
+              <ion-button
+                fill="clear"
+                [disabled]="escala <= 1"
+                [attr.aria-label]="'Reducir zoom de ' + foto.titulo"
+                (click)="ajustarZoom(foto, -0.5)"
+              >
+                −
+              </ion-button>
+              <ion-button
+                fill="clear"
+                [disabled]="escala >= 3"
+                [attr.aria-label]="'Aumentar zoom de ' + foto.titulo"
+                (click)="ajustarZoom(foto, 0.5)"
+              >
+                +
+              </ion-button>
+              <ion-button
+                fill="clear"
+                [disabled]="escala === 1"
+                [attr.aria-label]="'Restablecer zoom de ' + foto.titulo"
+                (click)="restablecerZoom(foto)"
+              >
+                Restablecer zoom
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      }
+    </ion-list>
+  </main>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button disabled aria-label="Agregar servicio (próximamente)">
+      <ion-icon [icon]="iconoNuevoServicio" aria-hidden="true"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>
