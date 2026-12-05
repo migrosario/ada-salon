@@ -74,3 +74,12 @@ Thumbs.db
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Configuración local y evidencias privadas
+.env
+.env.*
+!.env.example
+/backups/
+/adasalon-clientes-*.json
+/adasalon-production-instantanea-*.json
+/modo_offline/cliente registrado BD.png

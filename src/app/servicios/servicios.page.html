@@ -1,13 +1,15 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home" text="Inicio"></ion-back-button>
+      <ion-back-button class="adasalon-back-button" defaultHref="/home" text="Inicio"></ion-back-button>
     </ion-buttons>
-    <ion-title>Servicios</ion-title>
+    <app-identidad-encabezado seccion="Servicios"></app-identidad-encabezado>
     <ion-buttons slot="end">
+      <app-network-indicator></app-network-indicator>
       <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
   </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
 </ion-header>
 
 <ion-content>

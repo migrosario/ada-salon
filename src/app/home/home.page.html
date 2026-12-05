@@ -1,10 +1,12 @@
 ﻿<ion-header>
   <ion-toolbar>
-    <ion-title>AdaSalon</ion-title>
+    <app-identidad-encabezado></app-identidad-encabezado>
     <ion-buttons slot="end">
+      <app-network-indicator></app-network-indicator>
       <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
   </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
 </ion-header>
 
 <ion-content class="home-content">
@@ -80,7 +82,7 @@
   </main>
 
   <ion-fab slot="fixed" vertical="bottom" horizontal="end">
-    <ion-fab-button disabled aria-label="Registrar cliente (próximamente)">
+    <ion-fab-button routerLink="/clientes" [queryParams]="{ registro: '1' }" aria-label="Registrar cliente">
       <ion-icon [icon]="iconoNuevoCliente" aria-hidden="true"></ion-icon>
     </ion-fab-button>
   </ion-fab>
