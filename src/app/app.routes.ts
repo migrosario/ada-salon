@@ -1,16 +1,44 @@
 import type { Routes } from '@angular/router';
+import { sesionRequerida, soloSinSesion, titularVerificado } from './auth.guard';
+import { ClientesPage } from './clientes/clientes.page';
+import { loginUnicoClientes } from './clientes/clientes-config';
+import {
+  ClientesPorUsuarioService,
+  INICIAR_CLIENTES_SIN_HISTORIAL,
+  SOLO_TITULAR_CLIENTES,
+  TITULAR_HISTORICO_CLIENTES,
+} from './clientes/clientes-por-usuario.service';
 
 export const routes: Routes = [
   {
+    path: 'login',
+    canActivate: [soloSinSesion],
+    loadComponent: () => import('./login/login.page').then((m) => m.LoginPage),
+  },
+  {
     path: 'home',
+    canActivate: [sesionRequerida],
     loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
   },
   {
     path: 'clientes',
-    loadComponent: () => import('./clientes/clientes.page').then((m) => m.ClientesPage),
+    canActivate: loginUnicoClientes ? [titularVerificado] : [sesionRequerida],
+    data: { accesoLocal: true },
+    ...(loginUnicoClientes
+      ? {
+          providers: [
+            ClientesPorUsuarioService,
+            { provide: SOLO_TITULAR_CLIENTES, useValue: true },
+            { provide: TITULAR_HISTORICO_CLIENTES, useValue: null },
+            { provide: INICIAR_CLIENTES_SIN_HISTORIAL, useValue: true },
+          ],
+          loadComponent: () => import('./clientes/clientes-ambito.page').then((m) => m.ClientesAmbitoPage),
+        }
+      : { component: ClientesPage }),
   },
   {
     path: 'servicios',
+    canActivate: [sesionRequerida],
     loadComponent: () => import('./servicios/servicios.page').then((m) => m.ServiciosPage),
   },
   {

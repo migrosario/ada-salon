@@ -90,3 +90,8 @@ ion-alert.adasalon-activity-alert {
     border-top: 1px solid var(--activity-divider);
   }
 }
+@media (max-width: 440px) {
+  ion-back-button.adasalon-back-button::part(text) {
+    display: none;
+  }
+}

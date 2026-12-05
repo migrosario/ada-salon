@@ -1,0 +1,49 @@
+<ion-content>
+  <main class="login">
+    <div class="marca">
+      <ion-icon [icon]="icono" aria-hidden="true"></ion-icon>
+      <span>AdaSalon</span>
+    </div>
+    <h1>Iniciar sesión</h1>
+    <form [formGroup]="formulario" (ngSubmit)="entrar()">
+      <label for="correo">Correo electrónico</label>
+      <input
+        id="correo"
+        type="email"
+        formControlName="correo"
+        autocomplete="username"
+        required
+        aria-describedby="correo-error"
+      />
+      <div id="correo-error" class="aviso">
+        @if (formulario.controls.correo.touched && formulario.controls.correo.invalid) { Introduce un correo electrónico
+        válido. }
+      </div>
+      <label for="contrasena">Contraseña</label>
+      <div class="contrasena">
+        <input
+          id="contrasena"
+          [type]="visible() ? 'text' : 'password'"
+          formControlName="contrasena"
+          autocomplete="current-password"
+          required
+          aria-describedby="contrasena-error"
+        />
+        <button type="button" class="ver" aria-controls="contrasena" (click)="visible.set(!visible())">
+          {{ visible() ? 'Ocultar' : 'Mostrar' }} contraseña
+        </button>
+      </div>
+      <div id="contrasena-error" class="aviso">
+        @if (formulario.controls.contrasena.touched && formulario.controls.contrasena.invalid) { Introduce una
+        contraseña válida. }
+      </div>
+      @if (auth.sinConexion()) {
+      <p class="aviso">Conéctate a internet para iniciar sesión.</p>
+      }
+      <div role="alert" class="aviso">{{ error() }}</div>
+      <button type="submit" [disabled]="ocupada() || auth.sinConexion()">
+        {{ ocupada() ? 'Iniciando sesión…' : 'Iniciar sesión' }}
+      </button>
+    </form>
+  </main>
+</ion-content>

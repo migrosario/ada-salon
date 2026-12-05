@@ -1,0 +1,38 @@
+ion-content {
+  --background: #14191f;
+  --color: #f0f5fa;
+}
+
+.login {
+  width: min(28rem, calc(100% - 2rem));
+  margin: clamp(2rem, 12dvh, 7rem) auto;
+  padding: clamp(1rem, 5vw, 2rem);
+  border: 1px solid #34424e;
+  border-radius: 1rem;
+  background: #1d252e;
+}
+
+.marca, .contrasena {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marca {
+  color: #4de1c5;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.marca ion-icon { font-size: 1.5rem; }
+h1 { margin: 1rem 0; font-size: 1.5rem; }
+form { display: grid; gap: 0.5rem; }
+input, button { min-height: 44px; border-radius: 0.5rem; padding: 0.5rem 0.75rem; }
+input { width: 100%; min-width: 0; background: #14191f; color: #f0f5fa; border: 1px solid #61727e; }
+.contrasena { flex-wrap: wrap; gap: 0.25rem; }
+.ver { color: #4de1c5; background: transparent; }
+button[type='submit'] { color: #14191f; background: #4de1c5; font-weight: 700; }
+button:disabled { opacity: 0.6; }
+:focus-visible { outline: 2px solid #87b8ff; outline-offset: 2px; }
+.aviso { color: #f8c76d; }
+.aviso:empty { display: none; }

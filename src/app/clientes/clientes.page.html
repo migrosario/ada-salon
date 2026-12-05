@@ -1,13 +1,15 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home" text="Inicio"></ion-back-button>
+      <ion-back-button class="adasalon-back-button" defaultHref="/home" text="Inicio"></ion-back-button>
     </ion-buttons>
-    <ion-title>Clientes</ion-title>
+    <app-identidad-encabezado seccion="Clientes"></app-identidad-encabezado>
     <ion-buttons slot="end">
+      <app-network-indicator></app-network-indicator>
       <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
     </ion-buttons>
   </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
 </ion-header>
 
 <ion-content [forceOverscroll]="true">
@@ -16,30 +18,108 @@
   </ion-refresher>
 
   <main class="client-directory">
+    <h2 class="list-title">Listado de clientes</h2>
+    <app-sesion-api></app-sesion-api>
+    <div role="status">{{ mensaje() }}</div>
+    <div class="field-error" role="alert">{{ error() }}</div>
     <ion-list aria-label="Lista de clientes">
       @for (cliente of clientes(); track cliente.id) {
-        <ion-item-sliding>
-          <ion-item lines="none">
-            <ion-card>
-              <ion-card-header>
-                <ion-card-title role="heading" aria-level="2">{{ cliente.nombre }}</ion-card-title>
-                <p class="phone">Teléfono {{ cliente.telefono }}</p>
-              </ion-card-header>
-              <ion-card-content>
-                Último servicio <strong>{{ cliente.ultimoServicio }}</strong>
-              </ion-card-content>
-            </ion-card>
-          </ion-item>
+      <ion-item-sliding>
+        <ion-item lines="none">
+          <ion-card>
+            <ion-card-header>
+              <ion-card-title role="heading" aria-level="2">{{ cliente.nombre }}</ion-card-title>
+              <p class="phone">Teléfono {{ cliente.telefono }}</p>
+            </ion-card-header>
+            <ion-card-content>
+              Último servicio <strong>{{ cliente.ultimoServicio ?? 'Sin servicios registrados' }}</strong>
+              <ion-button
+                fill="clear"
+                size="small"
+                (click)="abrirFormulario(cliente)"
+                [attr.aria-label]="'Editar a ' + cliente.nombre"
+                >Editar</ion-button
+              >
+            </ion-card-content>
+          </ion-card>
+        </ion-item>
 
-          <ion-item-options side="end">
-            <ion-item-option color="danger" (click)="eliminar(cliente.id)">
-              Eliminar
-            </ion-item-option>
-          </ion-item-options>
-        </ion-item-sliding>
-      } @empty {
-        <p class="empty-state" role="status">No hay clientes. Desliza hacia abajo para actualizar.</p>
-      }
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="eliminar(cliente.id)"> Eliminar </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+      } @empty { @if (cargando()) {
+      <p class="empty-state" role="status">Cargando clientes…</p>
+      } @else if (!error()) {
+      <p class="empty-state" role="status">No hay clientes. Desliza hacia abajo para actualizar.</p>
+      } }
     </ion-list>
   </main>
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button aria-label="Registrar cliente" [disabled]="cargando()" (click)="abrirFormulario()">
+      <ion-icon [icon]="iconoAgregar" aria-hidden="true"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
 </ion-content>
+
+<ion-modal
+  [isOpen]="modalAbierto()"
+  [canDismiss]="permitirCerrar"
+  aria-label="Formulario de cliente"
+  (didDismiss)="modalAbierto.set(false)"
+>
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>{{ clienteEditado() ? 'Editar cliente' : 'Registrar cliente' }}</ion-title>
+        <ion-buttons slot="end">
+          <ion-button [disabled]="guardando()" (click)="modalAbierto.set(false)">Cancelar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <form class="client-form" [formGroup]="registro" (ngSubmit)="guardarCliente()">
+        <fieldset [disabled]="cargando() || guardando()">
+          <label for="cliente-nombre">Nombre completo</label>
+          <input
+            id="cliente-nombre"
+            formControlName="nombre"
+            autocomplete="name"
+            maxlength="100"
+            required
+            [attr.aria-invalid]="registro.controls.nombre.touched && registro.controls.nombre.invalid"
+            aria-describedby="cliente-nombre-error"
+          />
+          <span id="cliente-nombre-error" class="field-error">
+            @if (registro.controls.nombre.touched && registro.controls.nombre.invalid) { Introduce el nombre completo. }
+          </span>
+          <label for="cliente-telefono">Número de teléfono</label>
+          <input
+            id="cliente-telefono"
+            formControlName="telefono"
+            type="tel"
+            autocomplete="tel"
+            required
+            [attr.aria-invalid]="registro.controls.telefono.touched && registro.controls.telefono.invalid"
+            aria-describedby="cliente-telefono-error"
+          />
+          <span id="cliente-telefono-error" class="field-error">
+            @if (registro.controls.telefono.touched && registro.controls.telefono.invalid) { Introduce un número de
+            teléfono de 7 a 15 dígitos. }
+          </span>
+          <label for="cliente-servicio">Último servicio</label>
+          <select id="cliente-servicio" formControlName="ultimoServicio">
+            <option value="">Sin servicios registrados</option>
+            @for (servicio of catalogo; track servicio.archivo) {
+            <option [value]="servicio.titulo">{{ servicio.titulo }}</option>
+            } @if (clienteEditado(); as cliente) { @if (servicioAnterior(cliente); as titulo) {
+            <option [value]="titulo">{{ titulo }}</option>
+            } }
+          </select>
+          <button type="submit">{{ clienteEditado() ? 'Guardar cambios' : 'Guardar cliente' }}</button>
+        </fieldset>
+      </form>
+      <p class="field-error form-message" role="alert">{{ errorFormulario() }}</p>
+    </ion-content>
+  </ng-template>
+</ion-modal>

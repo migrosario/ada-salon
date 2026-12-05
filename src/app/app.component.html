@@ -1,5 +1,5 @@
 <ion-app>
-  <ion-menu menuId="menu-adasalon" contentId="contenido-principal" type="overlay">
+  <ion-menu menuId="menu-adasalon" contentId="contenido-principal" type="overlay" [disabled]="!auth.sesion()">
     <ion-header class="salon-menu-header">
       <ion-icon [icon]="iconoSalon" aria-hidden="true"></ion-icon>
       <div>
@@ -12,22 +12,30 @@
       <nav aria-label="Navegación principal">
         <ion-list lines="none">
           @for (opcion of opciones; track opcion.ruta) {
-            <ion-menu-toggle menu="menu-adasalon">
-              <ion-item
-                [routerLink]="opcion.ruta"
-                routerDirection="root"
-                routerLinkActive="active-route"
-                [routerLinkActiveOptions]="{ exact: true }"
-                ariaCurrentWhenActive="page"
-                [detail]="false"
-              >
-                <ion-icon slot="start" [icon]="opcion.icono" aria-hidden="true"></ion-icon>
-                <ion-label>{{ opcion.titulo }}</ion-label>
-              </ion-item>
-            </ion-menu-toggle>
+            @if (opcion.ruta !== '/clientes' || auth.sesion()?.usuario?.accesoLocal) {
+              <ion-menu-toggle menu="menu-adasalon">
+                <ion-item
+                  [routerLink]="opcion.ruta"
+                  routerDirection="root"
+                  routerLinkActive="active-route"
+                  [routerLinkActiveOptions]="{ exact: true }"
+                  ariaCurrentWhenActive="page"
+                  [detail]="false"
+                >
+                  <ion-icon slot="start" [icon]="opcion.icono" aria-hidden="true"></ion-icon>
+                  <ion-label>{{ opcion.titulo }}</ion-label>
+                </ion-item>
+              </ion-menu-toggle>
+            }
           }
         </ion-list>
       </nav>
+      @if (auth.sesion()) {
+        <ion-item [button]="true" [disabled]="cerrando()" (click)="cerrarSesion()">
+          <ion-label>Cerrar sesión de usuario</ion-label>
+        </ion-item>
+        <p class="salon-menu-subtitle ion-padding-horizontal" role="alert">{{ errorSalida() }}</p>
+      }
     </ion-content>
   </ion-menu>
 

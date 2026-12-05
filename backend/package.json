@@ -1,0 +1,28 @@
+{
+  "name": "adasalon-backend",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "migrate": "npm run build && node --env-file=.env dist/migrate.js",
+    "user:create": "node --env-file=.env dist/crear-usuario.js",
+    "test": "npm run build && node --test",
+    "test:db": "npm run build && node --env-file=.env.test --test integration/*.cjs"
+  },
+  "dependencies": {
+    "argon2": "^0.45.2",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "typescript": "^6.0.3"
+  }
+}

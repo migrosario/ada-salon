@@ -1,4 +1,5 @@
-:host {
+:host,
+ion-modal {
   --surface: #1d252e;
   --border: #34424e;
   --ink: #f0f5fa;
@@ -24,6 +25,8 @@ ion-content {
   max-width: 44rem;
   margin-inline: auto;
   padding: clamp(1rem, 4vw, 2rem);
+  padding-bottom: calc(5rem + var(--ion-safe-area-bottom, 0px));
+  color: var(--ink);
 }
 
 ion-list {
@@ -75,4 +78,89 @@ ion-card-content strong {
 
 .empty-state {
   color: var(--muted);
+}
+
+.list-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+ion-fab-button {
+  --background: var(--accent);
+  --color: #14191f;
+}
+
+ion-card-content ion-button,
+ion-modal ion-toolbar ion-button {
+  --color: var(--accent);
+}
+
+ion-card-content ion-button {
+  display: block;
+  width: fit-content;
+  margin: 0.25rem 0 0;
+}
+
+ion-modal {
+  --background: #14191f;
+}
+
+.client-form {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.client-form fieldset {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.client-form input,
+.client-form select,
+.client-form button {
+  min-height: 44px;
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+}
+
+.client-form input,
+.client-form select {
+  width: 100%;
+  border: 1px solid var(--muted);
+  background: #14191f;
+  color: var(--ink);
+}
+
+.client-form button {
+  justify-self: start;
+  background: var(--accent);
+  color: #14191f;
+  font-weight: 700;
+}
+
+.client-form button:disabled {
+  opacity: 0.65;
+}
+
+.client-form :focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.field-error {
+  color: #f8c76d;
+}
+
+.form-message:not(:empty) {
+  margin: 1rem;
 }

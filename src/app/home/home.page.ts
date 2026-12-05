@@ -17,7 +17,6 @@ import {
   IonLabel,
   IonList,
   IonMenuButton,
-  IonTitle,
   IonToolbar,
 } from '@ionic/angular';
 import {
@@ -31,6 +30,12 @@ import {
   star,
   starOutline,
 } from 'ionicons/icons';
+
+import {
+  IdentidadEncabezadoComponent,
+  NetworkIndicatorComponent,
+  OfflineBannerComponent,
+} from '../shared/network-header.component';
 
 const INDICADORES = [
   { titulo: 'Clientes registrados', valor: '128', icono: peopleOutline },
@@ -69,8 +74,10 @@ const TOLERANCIA_MOVIMIENTO_PX = 8;
     IonLabel,
     IonList,
     IonMenuButton,
-    IonTitle,
     IonToolbar,
+    IdentidadEncabezadoComponent,
+    NetworkIndicatorComponent,
+    OfflineBannerComponent,
     RouterLink,
   ],
 })
