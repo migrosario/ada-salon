@@ -51,4 +51,14 @@ El ensayo real se realizó en la rama `ensayo-propietarios-ap4` de Neon. Se veri
 
 ## 6. Conclusión y limitaciones
 
-El ensayo demuestra que AdaSalon permite registrar clientes sin conexión, mantener los cambios en el dispositivo y enviarlos automáticamente al restablecerse la red. La activación definitiva del flujo en `production` queda pendiente. También resta verificar en un dispositivo Android el acceso a Web Locks, la persistencia de sesión en el WebView y la recuperación de conectividad.
+El ensayo demuestra que AdaSalon permite registrar clientes sin conexión, mantener los cambios en el dispositivo y enviarlos automáticamente al restablecerse la red. Los resultados de la activación en `production` y las validaciones pendientes se detallan en el cierre técnico.
+
+## 7. Actualización de cierre técnico de AP4
+
+Posteriormente al ensayo inicial, se completó la activación del esquema de propietarios en la rama `production` de PostgreSQL en Neon, mediante las migraciones correspondientes. Se habilitó el modo operativo del backend con autenticación por sesión y acceso único del administrador, verificando la consulta, creación y sincronización de clientes.
+
+La validación técnica incluyó 43 pruebas automatizadas aprobadas, distribuidas entre pruebas unitarias, pruebas de integración del backend y pruebas funcionales con Playwright. También se verificó la compilación de Ionic y Express.
+
+El desarrollo de AP4 quedó registrado en la rama `actividad-ap4` y posteriormente se integró en `main`, mediante el commit `1c7ebc6`, publicado correctamente en GitHub.
+
+Como actividades futuras permanecen la validación del funcionamiento en un dispositivo Android y la evaluación de los requisitos necesarios para un eventual despliegue público. La autenticación provisional se conserva únicamente como parte del modo de compatibilidad anterior.
