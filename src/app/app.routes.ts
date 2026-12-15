@@ -1,3 +1,4 @@
+
 import type { Routes } from '@angular/router';
 import { sesionRequerida, soloSinSesion, titularVerificado } from './auth.guard';
 import { ClientesPage } from './clientes/clientes.page';
@@ -41,6 +42,16 @@ export const routes: Routes = [
     canActivate: [sesionRequerida],
     loadComponent: () => import('./servicios/servicios.page').then((m) => m.ServiciosPage),
   },
+
+  // AP5 - Check-in mediante Bluetooth Low Energy
+  {
+    path: 'check-in-bluetooth',
+    canActivate: [sesionRequerida],
+    loadComponent: () =>
+      import('./check-in-bluetooth/check-in-bluetooth.page')
+        .then((m) => m.CheckInBluetoothPage),
+  },
+
   {
     path: '',
     redirectTo: 'home',

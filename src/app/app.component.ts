@@ -14,7 +14,7 @@ import {
   IonRouterOutlet,
   NavController,
 } from '@ionic/angular';
-import { cutOutline, homeOutline, peopleOutline } from 'ionicons/icons';
+import { bluetoothOutline, cutOutline, homeOutline, peopleOutline } from 'ionicons/icons';
 import { AuthService } from './services/auth.service';
 
 @Component({
@@ -47,7 +47,13 @@ export class AppComponent {
     { ruta: '/home', titulo: 'Inicio', icono: homeOutline },
     { ruta: '/clientes', titulo: 'Clientes', icono: peopleOutline },
     { ruta: '/servicios', titulo: 'Servicios', icono: cutOutline },
+    {
+      ruta: '/check-in-bluetooth',
+      titulo: 'Check-in Bluetooth',
+      icono: bluetoothOutline,
+    },
   ];
+
 
   constructor() {
     let huboSesion = false;

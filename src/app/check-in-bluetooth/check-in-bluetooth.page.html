@@ -1,0 +1,73 @@
+<ion-header>
+  <ion-toolbar>
+    <app-identidad-encabezado seccion="Check-in Bluetooth"></app-identidad-encabezado>
+    <ion-buttons slot="end">
+      <app-network-indicator></app-network-indicator>
+      <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
+</ion-header>
+
+<ion-content class="check-in-content">
+  <main class="check-in-layout">
+    <header class="page-intro">
+      <h2>Check-in Bluetooth</h2>
+      <p>Confirma la llegada de un cliente por Bluetooth.</p>
+    </header>
+
+    <ion-card class="connection-card">
+      <ion-card-content>
+        <div class="card-heading">
+          <span class="card-icon">
+            <ion-icon [icon]="iconoBluetooth" aria-hidden="true"></ion-icon>
+          </span>
+          <div>
+            <h3>Conexión BLE</h3>
+            <p>Acerca el dispositivo Bluetooth del cliente y selecciónalo para identificarlo.</p>
+          </div>
+        </div>
+
+        <div class="connection-status" [class.active]="conectando || llegadaConfirmada" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ estado }}</span>
+        </div>
+
+        <ion-button class="connect-button" expand="block" [disabled]="conectando" (click)="conectarCliente()">
+          {{ conectando ? 'Conectando…' : 'Conectar cliente' }}
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    @if (llegadaConfirmada) {
+      <ion-card class="arrival-card">
+        <ion-card-content>
+          <div class="card-heading">
+            <span class="card-icon">
+              <ion-icon [icon]="iconoConfirmacion" aria-hidden="true"></ion-icon>
+            </span>
+            <div>
+              <h3>Llegada confirmada</h3>
+              <p>Cliente de demostración</p>
+            </div>
+          </div>
+
+          <dl class="arrival-details">
+            <div>
+              <dt>Identificador</dt>
+              <dd>{{ clienteIdentificado }}</dd>
+            </div>
+            <div>
+              <dt>Servicio</dt>
+              <dd>Peinado</dd>
+            </div>
+            <div>
+              <dt>Hora de llegada</dt>
+              <dd>{{ horaLlegada }}</dd>
+            </div>
+          </dl>
+        </ion-card-content>
+      </ion-card>
+    }
+  </main>
+</ion-content>
