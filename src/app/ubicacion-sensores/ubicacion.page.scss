@@ -1,0 +1,48 @@
+﻿ion-content, ion-toolbar { --background: #14191f; --color: #f0f5fa; }
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: clamp(10px, 2vw, 20px);
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 12px;
+  color: #f0f5fa;
+  font-size: .875rem;
+}
+section {
+  min-width: 0;
+  background: #1d252e;
+  border: 1px solid #34424e;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.mapa { height: clamp(215px, 37dvh, 460px); isolation: isolate; background: #34424e; }
+.datos { display: grid; gap: 12px; padding: 14px; align-content: start; }
+.valores, .acciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.acciones { grid-template-columns: 2fr 3fr; align-items: center; }
+.valores { font-size: .78rem; color: #bdcbd6; }
+strong { display: block; color: #4de1c5; font-size: clamp(.8rem, 3.6vw, 1rem); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+span strong { margin-top: 4px; }
+h2, p { margin: 0; }
+h2 { font-size: 1rem; font-weight: 600; }
+p, small { color: #bdcbd6; line-height: 1.4; }
+small { font-size: .78rem; font-weight: normal; }
+[role=alert] { color: #ffb9ab; }
+button, input {
+  min-height: 44px;
+  border: 1px solid #4de1c5;
+  border-radius: 10px;
+  background: transparent;
+  color: #4de1c5;
+  font: inherit;
+  padding: 6px;
+}
+button { font-weight: 600; }
+button:disabled { opacity: .55; }
+.primario, button:enabled:hover { background: #4de1c5; color: #14191f; }
+input { width: 46%; background: #14191f; border-color: #34424e; color: #f0f5fa; }
+@media (min-width: 800px) {
+  main { grid-template-columns: 1.7fr minmax(330px, 1fr); }
+  .principal { grid-row: span 2; display: flex; flex-direction: column; }
+  .mapa { flex: 1 0 330px; }
+}

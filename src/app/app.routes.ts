@@ -53,6 +53,11 @@ export const routes: Routes = [
   },
 
   {
+    path: 'ubicacion-sensores',
+    canActivate: [sesionRequerida],
+    loadComponent: () => import('./ubicacion-sensores/ubicacion.page').then((m) => m.UbicacionPage),
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',

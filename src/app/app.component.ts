@@ -14,7 +14,7 @@ import {
   IonRouterOutlet,
   NavController,
 } from '@ionic/angular';
-import { bluetoothOutline, cutOutline, homeOutline, peopleOutline } from 'ionicons/icons';
+import { bluetoothOutline, cutOutline, homeOutline, locationOutline, peopleOutline } from 'ionicons/icons';
 import { AuthService } from './services/auth.service';
 
 @Component({
@@ -52,6 +52,7 @@ export class AppComponent {
       titulo: 'Check-in Bluetooth',
       icono: bluetoothOutline,
     },
+    { ruta: '/ubicacion-sensores', titulo: 'Ubicación y sensores', icono: locationOutline },
   ];
 
 

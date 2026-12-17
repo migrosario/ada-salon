@@ -1,0 +1,68 @@
+﻿<ion-header>
+  <ion-toolbar>
+    <app-identidad-encabezado seccion="Ubicación y sensores"></app-identidad-encabezado>
+    <ion-buttons slot="end">
+      <app-network-indicator></app-network-indicator>
+      <ion-menu-button menu="menu-adasalon" aria-label="Abrir menú principal"></ion-menu-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <app-offline-banner></app-offline-banner>
+</ion-header>
+
+<ion-content>
+  <main>
+    <section class="principal" aria-label="Ubicación">
+      <div #mapa class="mapa" role="region" aria-label="Mapa interactivo de OpenStreetMap"></div>
+      <div class="datos" lang="es" translate="no">
+        @let p = posicion();
+        <div class="valores">
+          <span>Latitud<strong [textContent]="(p?.latitude | number:'1.6-6') ?? '—'"></strong></span>
+          <span>Longitud<strong [textContent]="(p?.longitude | number:'1.6-6') ?? '—'"></strong></span>
+          <span>Precisión<strong [textContent]="p ? '±' + (p.accuracy | number:'1.0-1') + ' m' : '—'"></strong></span>
+        </div>
+        <div class="acciones">
+          <button class="primario" [disabled]="buscando() || siguiendo()" (click)="localizar(false)"
+                  [textContent]="buscando() ? 'Localizando…' : 'Ubicarme'"></button>
+          <button [disabled]="buscando()" (click)="siguiendo() ? detenerGeo() : localizar(true)"
+                  [textContent]="siguiendo() ? 'Detener seguimiento' : 'Iniciar seguimiento'"></button>
+        </div>
+        @if (errorGeo()) { <p role="alert">{{ errorGeo() }}</p> }
+        @if (p && !siguiendo()) { <small>Última posición obtenida</small> }
+      </div>
+    </section>
+    <section class="datos">
+      <h2>Zona de referencia</h2>
+      <p>Toca el mapa para fijar o cambiar el centro.</p>
+      <div class="acciones">
+        <button [disabled]="!posicion()" (click)="usarPosicion()">Usar mi posición</button>
+        <label>Radio (m)
+          <input #metros type="number" min="1" step="any" required value="100" (input)="cambiarRadio(metros)">
+        </label>
+      </div>
+      @if (!radio()) { <p role="alert">Indica un radio de al menos 1 m.</p> }
+      @if (referencia(); as r) {
+        <small>Centro · {{ r.lat | number:'1.5-5' }}, {{ r.lng | number:'1.5-5' }}</small>
+        @let d = distancia();
+        @if (d !== null && radio()) {
+          <strong role="status">{{ d <= radio() ? 'Dentro' : 'Fuera' }} de la zona · {{ d | number:'1.0-1' }} m del centro</strong>
+        } @else if (!posicion()) { <p>Pulsa «Ubicarme» para calcular la distancia.</p> }
+      }
+    </section>
+    <section class="datos" lang="es" translate="no">
+      <h2>Acelerómetro <small>m/s²{{ ejes() && conGravedad() ? ' · con gravedad' : '' }}</small></h2>
+      @if (errorMotion()) {
+        <p role="alert">{{ errorMotion() }}</p>
+      } @else if (leyendo() && !ejes()) {
+        <p role="status">Esperando datos del acelerómetro…</p>
+      } @else {
+        <div class="valores">
+          @for (eje of nombresEjes; track eje) {
+            <span>{{ eje.toUpperCase() }}<strong>{{ (ejes()?.[eje] | number:'1.2-2') ?? '—' }}</strong></span>
+          }
+        </div>
+      }
+      <button type="button" [textContent]="leyendo() ? 'Detener lectura' : 'Iniciar lectura'"
+              (click)="leyendo() ? detenerMotion() : iniciarMotion()"></button>
+    </section>
+  </main>
+</ion-content>
